@@ -1,0 +1,3 @@
+Invoked launcher from /tmp without .venv.
+Exit: 1
+Create .venv and install requirements.txt first; see docs/INSTALL.md.

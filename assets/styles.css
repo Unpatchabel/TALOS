@@ -543,3 +543,12 @@ footer {
     color: #f8fafc !important;
 
 }
+/* Bronze accents and keyboard focus; retain the original TALOS asset identity. */
+.stButton > button {
+    background: #8c582e !important;
+    box-shadow: none !important;
+}
+.stButton > button:focus-visible { outline: 3px solid #efc28e; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; transform: none !important; }
+}

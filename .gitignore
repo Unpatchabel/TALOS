@@ -17,3 +17,9 @@ reports/
 
 .vscode/
 
+
+.pytest_cache/
+.coverage
+.env.*
+!.env.example
+.streamlit/secrets.toml

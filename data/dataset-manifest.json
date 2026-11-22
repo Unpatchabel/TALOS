@@ -1,0 +1,13 @@
+{
+  "filename": "enterprise-attack.json",
+  "sha256": "fc783039f17fba646f79448f1322996457c658a9474f6d14c3bc924a2cf1c97d",
+  "size_bytes": 47450483,
+  "bundle_id": "bundle--6a1237ca-4d75-413b-90d1-afacde81fed0",
+  "objects": 25842,
+  "attack_patterns": 858,
+  "latest_object_modified": "2026-05-12T16:34:50.698Z",
+  "release_version": "Not recorded in supplied bundle; not inferred from object version fields.",
+  "provenance": "Supplied in original AOTIS archive. Exact upstream commit and download date not recorded.",
+  "upstream_reference": "https://github.com/mitre-attack/attack-stix-data",
+  "license_reference": "https://attack.mitre.org/resources/terms-of-use/"
+}
