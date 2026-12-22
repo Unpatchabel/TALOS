@@ -6,7 +6,6 @@
 
 TALOS converts public intelligence into source-linked defensive training material. The project does **not** execute attacks, monitor local telemetry automatically, verify compromise, or claim validated threat attribution. Public intelligence is not a verdict on an organization's risk.
 
-## Upgrade an existing V23 installation
 
 This is a complete application bundle. The application remains a local, single-user research prototype.
 
