@@ -1,4 +1,4 @@
-**V23 Final — 321 release** 
+
 
 # TALOS V23 — Sanctum Edition
 
