@@ -1,16 +1,14 @@
-**V23 Final — 321 release** — Start with the [final release instructions and verification](docs/FINAL-RELEASE.md). The [architecture and research protocol](docs/COMPLETE.md) describes the preceding release. Earlier notes below are historical.
+**V23 Final — 321 release** 
 
 # TALOS V23 — Sanctum Edition
 
-**AI-Driven OSINT Threat Intelligence and Scenario Generation System** — BSc Cybersecurity research prototype. TALOS is its bronze-and-obsidian Streamlit analyst interface.
+**AI-Driven OSINT Threat Intelligence and Scenario Generation System** 
 
 TALOS converts public intelligence into source-linked defensive training material. The project does **not** execute attacks, monitor local telemetry automatically, verify compromise, or claim validated threat attribution. Public intelligence is not a verdict on an organization's risk.
 
 ## Upgrade an existing V23 installation
 
-This is a complete application bundle, including the V23.1 workbench. Stop Streamlit, back up your V23 folder, and extract the ZIP directly into that folder with overwrite enabled. The ZIP contains **no user SQLite databases, credentials, generated reports or model files**. Your previously collected records and saved reports remain in the existing installation.
-
-The new wallpaper is served locally from `static/sanctum.png` via the bundled `.streamlit/config.toml`. Run from the application directory. The original banner and logo are retained as legacy artwork. The application remains a local, single-user research prototype.
+This is a complete application bundle. The application remains a local, single-user research prototype.
 
 ## Windows quick start
 
@@ -49,7 +47,7 @@ V23 Sanctum incorporates the V23.1 workspace changes and a visual redesign, not 
 
 ## Source coverage
 
-Seven public endpoints from six organizations: CISA KEV, NIST NVD, UK NCSC, two CERT-EU feeds, GitHub public reviewed advisories and the Canadian Cyber Centre alerts Atom feed. AlienVault OTX is an eighth optional endpoint, requiring an environment-provided key.
+Seven public endpoints from six organizations: CISA KEV, NIST NVD, UK NCSC, two CERT-EU feeds, GitHub public reviewed advisories and the Canadian Cyber Centre alerts Atom feed. 
 
 - GitHub documentation: https://docs.github.com/en/rest/security-advisories/global-advisories
 - Canadian Cyber Centre: https://www.cyber.gc.ca/en/contact-cyber-centre (advertised RSS feed redirects to its Atom API; V23 uses that exact observed endpoint)
@@ -79,10 +77,4 @@ Rules are intentionally conservative mention detectors. The hybrid gate accepts 
 
 ## Existing modules
 
-Dashboard (bronze guardian/globe), IOC Investigation, Domain Investigation, OSINT Scenario Lab, ATT&CK Explorer and Tabletop Simulator are retained. Existing provider assessment grades are not vulnerability or compromise verdicts. IP investigation covers public IP registration and optional reputation; domain investigation covers public DNS/RDAP and provider web configuration assessment. URL/hash investigation is outside the final proposal's core source-to-training path and not implemented as an IOC scanner.
-
-Historical releases: [V21](docs/V21.md), [V22](docs/V22-LOCAL-AI.md), [Windows fix](docs/V22-WINDOWS-FIX.md).
-
-## Research integrity
-
-Proposal targets: ≥5 working distinct organizations, held-out classification F1 ≥0.75, and ≥70% practitioners rating scenarios realistic/highly realistic. **No classification F1, NLP accuracy or practitioner realism result is claimed without independently reviewed data.** The supplied synthetic tests validate software contracts only. Real V23 Ollama execution and final Windows verification must be run on the target machine.
+Dashboard , IOC Investigation, Domain Investigation, OSINT Scenario Lab, ATT&CK Explorer and Tabletop Simulator are retained. Existing provider assessment grades are not vulnerability or compromise verdicts. IP investigation covers public IP registration and optional reputation; domain investigation covers public DNS/RDAP and provider web configuration assessment. URL/hash investigation is outside the final proposal's core source-to-training path and not implemented as an IOC scanner.
