@@ -1,0 +1,338 @@
+[
+  {
+    "id": "wannacry-nhs-2017",
+    "title": "WannaCry and NHS services",
+    "country": "United Kingdom",
+    "year": 2017,
+    "difficulty": "Easy",
+    "source_name": "NHS England Digital cyber alert",
+    "source_url": "https://digital.nhs.uk/cyber-alerts/2017/cc-1411",
+    "facts": [
+      "WannaCry spread globally in May 2017 and encrypted files while demanding ransom.",
+      "NHS guidance described propagation through unpatched Windows SMB services and the MS17-010 vulnerabilities."
+    ],
+    "scene": [
+      "At the Westhaven Community Hospital, help-desk analyst Mara takes a call from a ward clerk: a Windows workstation is displaying a ransom demand and patient administration files will not open. Two other staff members report similar screens within minutes. Clinical staff are reverting to paper notes while the duty manager asks whether appointments must be delayed.",
+      "You are the assigned {role}. Mara has not clicked the ransom message. Network engineer Idris says a number of older workstations may have missed a security update, but he has not yet verified which machines are affected. The ward cannot simply stop all care while the technical team investigates.",
+      "The incident lead asks for a first action that protects patients, limits further spread, and preserves enough evidence to determine what happened."
+    ],
+    "questions": [
+      {
+        "prompt": "What is the strongest immediate technical response to the affected workstations?",
+        "options": [
+          "Pay the ransom so staff can reopen files",
+          "Isolate affected hosts and coordinate continuity of care",
+          "Reboot every workstation before collecting any evidence",
+          "Ignore the alert until a second department calls"
+        ],
+        "answer": 1,
+        "hint": "Think containment and patient operations together.",
+        "explanation": "Isolation can limit propagation while clinical leadership activates safe continuity procedures. Payment and indiscriminate rebooting do not establish control or preserve evidence."
+      },
+      {
+        "prompt": "Which evidence best tests whether the worm is spreading through the environment?",
+        "options": [
+          "SMB connection and endpoint event data across hosts",
+          "The cafeteria payment log",
+          "Only the ransom note's spelling",
+          "A list of next week's shifts"
+        ],
+        "answer": 0,
+        "hint": "The source identifies a network service used for propagation.",
+        "explanation": "Correlating SMB traffic with endpoint events and patch state tests propagation and identifies affected assets."
+      },
+      {
+        "prompt": "What should the analyst avoid claiming from a single ransom screen?",
+        "options": [
+          "That patient care may need continuity planning",
+          "That the workstation needs isolation",
+          "That every hospital system is encrypted and all data is lost",
+          "That the response lead should be informed"
+        ],
+        "answer": 2,
+        "hint": "Separate one observed endpoint from the whole estate.",
+        "explanation": "One confirmed affected workstation does not establish estate-wide encryption or data loss. Scope requires evidence."
+      }
+    ]
+  },
+  {
+    "id": "colonial-2021",
+    "title": "Colonial Pipeline operational disruption",
+    "country": "United States",
+    "year": 2021,
+    "difficulty": "Easy",
+    "source_name": "U.S. Department of Energy incident page",
+    "source_url": "https://www.energy.gov/ceser/colonial-pipeline-cyber-incident",
+    "facts": [
+      "Colonial Pipeline proactively shut down its pipeline system on 7 May 2021 in response to ransomware.",
+      "The Department of Energy coordinated with industry and government partners during the response; the pipeline system restarted on 13 May."
+    ],
+    "scene": [
+      "At GulfLink Fuels, overnight analyst Elena sees a ransomware alert on a billing server. Operations supervisor Marcus calls from the control room because dispatchers are asking whether deliveries should continue. The industrial control network has not shown a confirmed compromise, but the company depends on the affected business system for scheduling and invoicing.",
+      "You are the assigned {role}. Elena can isolate the server, and Marcus can convene the operations and safety leads. A vendor has offered to reboot the machine remotely. The chief operating officer wants a yes-or-no answer about keeping service running within ten minutes.",
+      "Your decision should separate confirmed IT impact from unverified operational impact and put safety and evidence preservation into the escalation path."
+    ],
+    "questions": [
+      {
+        "prompt": "What should you tell the operations lead first?",
+        "options": [
+          "The control network is definitely compromised",
+          "Nothing matters because only billing is affected",
+          "Confirm the IT impact, escalate to operations and safety leads, and assess dependencies",
+          "Publish a public statement before scoping"
+        ],
+        "answer": 2,
+        "hint": "Known IT impact does not prove an OT compromise.",
+        "explanation": "Coordinate a risk-based operational decision with safety and business owners while scoping the IT incident. Avoid claiming an OT compromise without evidence."
+      },
+      {
+        "prompt": "Which action best preserves an investigation path?",
+        "options": [
+          "Isolate the affected server and collect relevant logs before broad changes",
+          "Delete all log files to free disk space",
+          "Give the vendor unrecorded access",
+          "Immediately restore every system without scoping"
+        ],
+        "answer": 0,
+        "hint": "Containment and evidence should both be considered.",
+        "explanation": "Controlled isolation and evidence collection support containment and later reconstruction of the event."
+      },
+      {
+        "prompt": "Why might an organization pause operations even when the confirmed alert is on an IT system?",
+        "options": [
+          "Because all industrial equipment must be infected",
+          "Because service dependencies and safety need assessment under uncertainty",
+          "Because ransom notes always require shutdown",
+          "Because customers requested it"
+        ],
+        "answer": 1,
+        "hint": "Think operational dependencies, not unsupported attribution.",
+        "explanation": "A pause can be a precaution while critical dependencies and safety are evaluated; it is not proof of OT infection."
+      }
+    ]
+  },
+  {
+    "id": "singhealth-2018",
+    "title": "SingHealth patient data theft",
+    "country": "Singapore",
+    "year": 2018,
+    "difficulty": "Medium",
+    "source_name": "Singapore Ministry of Health joint release",
+    "source_url": "https://www.moh.gov.sg/newsroom/singhealth's-it-system-target-of-cyberattack/",
+    "facts": [
+      "About 1.5 million patients' non-medical personal particulars were copied in the 2018 SingHealth attack; medication information for about 160,000 was also taken.",
+      "The Ministry of Health reported unusual database activity, a compromised front-end workstation, and later access using privileged credentials."
+    ],
+    "scene": [
+      "At Harbourview Health in Singapore, database administrator Ravi flags repeated queries against a patient table outside normal usage patterns. Nurse manager Mei says appointments are proceeding normally, while privacy officer Leena asks whether any information left the network. The absence of visible care disruption does not resolve the data question.",
+      "You are the assigned {role}. Ravi can export database audit events, identity logs, and the relevant endpoint timeline. A service account with elevated privileges appears in the query trail, but nobody has yet established whether its use was authorized. Leena needs a defensible preliminary scope before drafting notifications.",
+      "Determine whether the unusual access was authorised and whether data actually left the network. Document evidence before making a notification recommendation."
+    ],
+    "questions": [
+      {
+        "prompt": "Which evidence set best tests the suspected data access and exfiltration path?",
+        "options": [
+          "Only the nurse rota",
+          "Database audit queries, privileged sign-ins, endpoint events, and outbound transfers",
+          "A staff satisfaction survey",
+          "Only the firewall's current rule list"
+        ],
+        "answer": 1,
+        "hint": "Correlate identity, data access, and movement across a timeline.",
+        "explanation": "The linked identity, database, endpoint, and egress records can establish who accessed which data and whether it moved out."
+      },
+      {
+        "prompt": "How should the team describe the impact before exfiltration is confirmed?",
+        "options": [
+          "All patients' medical records were altered",
+          "There was no incident because care continued",
+          "Suspicious database access is under investigation; the data scope is not yet established",
+          "The service account owner is definitely the attacker"
+        ],
+        "answer": 2,
+        "hint": "Separate confirmed observations from unverified impact.",
+        "explanation": "A preliminary statement should identify observed suspicious access and uncertainty, without overstating data loss or assigning blame."
+      },
+      {
+        "prompt": "What containment step is proportionate to a suspicious privileged account?",
+        "options": [
+          "Coordinate credential revocation or rotation and preserve authentication evidence",
+          "Delete all database records",
+          "Ignore the account because it is privileged",
+          "Publicly name its owner as the culprit"
+        ],
+        "answer": 0,
+        "hint": "Reduce access while preserving a record of its use.",
+        "explanation": "Controlled credential action can contain misuse; retained sign-in and audit records remain necessary for reconstruction."
+      }
+    ]
+  },
+  {
+    "id": "medibank-2022",
+    "title": "Medibank sensitive data exposure",
+    "country": "Australia",
+    "year": 2022,
+    "difficulty": "Medium",
+    "source_name": "Australian Signals Directorate threat report",
+    "source_url": "https://www.cyber.gov.au/about-us/view-all-content/reports-and-statistics/annual-cyber-threat-report-2023-2024",
+    "facts": [
+      "The Australian government reports that nearly 10 million Medibank personal records were stolen in the 2022 incident, including sensitive health information.",
+      "Some stolen records were later published online."
+    ],
+    "scene": [
+      "At Southern Cross Health Cover, analyst Noor receives an alert that an internal account downloaded an unusually large dataset from a member portal. Privacy lead Priya is worried about medical data, and call-centre manager Tomas has already heard from a member who saw an online claim about stolen records. Neither the alert nor the claim alone proves what was taken.",
+      "You are the assigned {role}. Noor has application logs, identity events, export-job records, and a list of affected data fields. Priya asks for a rapid but defensible scope and a safe way to brief members. Tomas needs an approved script that will not repeat unverified claims.",
+      "Your task is to separate data-access evidence, public claims, and notification decisions while protecting sensitive information."
+    ],
+    "questions": [
+      {
+        "prompt": "What should determine the preliminary scope of exposed member data?",
+        "options": [
+          "The wording of an anonymous forum post alone",
+          "Application export logs, account activity, data fields, and transfer evidence",
+          "How worried the call-centre staff feel",
+          "A guess based on the organization's total member count"
+        ],
+        "answer": 1,
+        "hint": "Use system evidence to bound people, fields, and time.",
+        "explanation": "Correlated access and transfer records can support an evidence-based estimate of affected people and data categories."
+      },
+      {
+        "prompt": "What is the safest initial member communication?",
+        "options": [
+          "Promise no health data was exposed",
+          "Quote every unverified online claim",
+          "Share confirmed facts, uncertainty, protective steps, and an update path",
+          "Wait indefinitely until every forensic question is answered"
+        ],
+        "answer": 2,
+        "hint": "Be accurate and useful under uncertainty.",
+        "explanation": "Communications should distinguish confirmed facts from unknowns and provide practical guidance without unsupported assurances."
+      },
+      {
+        "prompt": "Why should a leaked sample be handled carefully?",
+        "options": [
+          "It may contain sensitive personal information and needs controlled verification",
+          "It automatically proves every member was affected",
+          "It can safely be emailed to the whole team",
+          "It has no relevance to the incident"
+        ],
+        "answer": 0,
+        "hint": "Evidence handling and privacy matter together.",
+        "explanation": "A sample can help verify claims, but it may itself expose sensitive data and should be accessed only through approved processes."
+      }
+    ]
+  },
+  {
+    "id": "british-library-2023",
+    "title": "British Library ransomware and recovery",
+    "country": "United Kingdom",
+    "year": 2023,
+    "difficulty": "Hard",
+    "source_name": "British Library cyber incident review",
+    "source_url": "https://www.bl.uk/files/v5dwkion/production/99206a2d1e9f07b35712b78f7d75fbb09560c08d.pdf/british-library-cyber-incident-review-8-march-2024.pdf?dl=",
+    "facts": [
+      "The British Library's October 2023 attack involved data theft, encryption, and destruction of some servers.",
+      "Its review says service recovery was hampered by the lack of viable infrastructure even though secure copies of digital collections existed."
+    ],
+    "scene": [
+      "At Northbridge Archives, duty analyst Amina arrives to find catalogue search offline and several virtual servers unreachable. Archivist Daniel has verified that readers can still enter the building, but researchers cannot request digital material. A threat actor claims to have copied staff files. Backup administrator Jules says an offline copy of collection data exists; the old application stack may not run on the replacement environment.",
+      "You are the assigned {role}. The response team must handle potential data theft, restore public services in a safe order, and preserve the evidence needed to understand how the intruder moved through the estate. Senior leadership is pressing for a restoration date that the technical team cannot yet justify.",
+      "Treat backup availability and service recoverability as separate questions."
+    ],
+    "questions": [
+      {
+        "prompt": "Which recovery statement is most defensible at this point?",
+        "options": [
+          "Backups guarantee all services can return tomorrow",
+          "Because the building is open, the incident is over",
+          "Validate backup integrity, dependencies, and clean infrastructure before committing to a date",
+          "Reinstall the old stack on any available server immediately"
+        ],
+        "answer": 2,
+        "hint": "Data copies and usable application infrastructure are different dependencies.",
+        "explanation": "Recoverability depends on tested data, clean infrastructure, application compatibility, and an agreed priority order."
+      },
+      {
+        "prompt": "What workstream should run alongside restoration?",
+        "options": [
+          "Preserve forensic evidence and scope potential data theft for privacy response",
+          "Delete all suspicious logs",
+          "Ignore copied files because only uptime matters",
+          "Publish the unverified threat-actor list of victims"
+        ],
+        "answer": 0,
+        "hint": "Availability and confidentiality can fail together.",
+        "explanation": "Restoration should not erase the evidence needed to understand intrusion and assess personal-data exposure."
+      },
+      {
+        "prompt": "How should the team prioritize services under uncertainty?",
+        "options": [
+          "Restore the easiest system first regardless of mission",
+          "Use mission impact, dependencies, clean rebuild readiness, and stakeholder needs",
+          "Promise all research services by the next morning",
+          "Disconnect backups permanently"
+        ],
+        "answer": 1,
+        "hint": "Build a staged plan around service impact and technical dependencies.",
+        "explanation": "A dependency-aware, risk-based sequence is more credible than a blanket deadline or convenience-based order."
+      }
+    ]
+  },
+  {
+    "id": "kaseya-vsa-2021",
+    "title": "Kaseya VSA downstream ransomware",
+    "country": "Multiple countries",
+    "year": 2021,
+    "difficulty": "Hard",
+    "source_name": "Australian Cyber Security Centre alert",
+    "source_url": "https://www.cyber.gov.au/about-us/alerts/kaseya-vsa-supply-chain-ransomware-attack",
+    "facts": [
+      "The Australian Cyber Security Centre reported globally affected organizations in the 2021 Kaseya VSA compromise.",
+      "Its alert said a vulnerability in VSA enabled REvil to distribute ransomware through update mechanisms, with Australian organizations also reporting impact."
+    ],
+    "scene": [
+      "At Meridian Managed Services, detection engineer Sora notices several client endpoints starting the same suspicious process shortly after a remote-management job runs. Client liaison Farah has calls from a clinic in Australia and a retailer in Europe; both rely on Meridian's VSA administration platform. Platform owner Theo can disable scheduled jobs, but doing so may also interrupt legitimate remote support.",
+      "You are the assigned {role}. The team has VSA job histories, endpoint execution events, and a list of connected client tenants. One client has confirmed encryption; the others have only suspicious execution. Farah needs a precise notice that tells each client what to check without claiming every tenant is compromised.",
+      "Scope each client's exposure separately and agree how to contain remote-management activity without disrupting unrelated support."
+    ],
+    "questions": [
+      {
+        "prompt": "Which first containment plan respects the provider-to-client trust boundary?",
+        "options": [
+          "Continue all jobs and wait for more encryption",
+          "Coordinate VSA isolation or job suspension, preserve job logs, and notify potentially affected clients",
+          "Erase all clients' endpoints remotely",
+          "Assume only the first client is affected"
+        ],
+        "answer": 1,
+        "hint": "The common management platform can reach multiple tenants.",
+        "explanation": "Contain the shared distribution path while preserving logs and giving clients scoped, actionable notice."
+      },
+      {
+        "prompt": "How should the investigation estimate the affected population?",
+        "options": [
+          "Count only clients who have already complained",
+          "Assume every connected device was encrypted",
+          "Correlate VSA job targets and timing with endpoint telemetry for each tenant",
+          "Use the vendor's total customer count as the incident count"
+        ],
+        "answer": 2,
+        "hint": "Distinguish exposure, execution, and confirmed impact.",
+        "explanation": "Per-tenant job and endpoint correlation separates potentially exposed systems from confirmed execution and encryption."
+      },
+      {
+        "prompt": "What should the initial client notice say?",
+        "options": [
+          "The shared platform is under investigation; list observed indicators, immediate checks, and update timing",
+          "All clients have certainly lost data",
+          "No client needs to act until attribution is known",
+          "The provider has proof of a specific actor in every tenant"
+        ],
+        "answer": 0,
+        "hint": "Offer a bounded statement with useful actions.",
+        "explanation": "A transparent notice communicates confirmed observations, uncertainty, and practical steps without overstating tenant impact."
+      }
+    ]
+  }
+]

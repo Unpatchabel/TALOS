@@ -1,11 +1,10 @@
-[server]
-address = "127.0.0.1"
-headless = true
-[browser]
-gatherUsageStats = false
 [theme]
 base = "dark"
-primaryColor = "#c18b52"
-backgroundColor = "#0b0e12"
-secondaryBackgroundColor = "#171b21"
-textColor = "#f1e9df"
+primaryColor = "#C9A66B"
+backgroundColor = "#100F0D"
+secondaryBackgroundColor = "#201C17"
+textColor = "#EEE6D8"
+font = "sans serif"
+
+[server]
+enableStaticServing = true

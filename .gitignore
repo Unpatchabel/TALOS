@@ -23,3 +23,29 @@ reports/
 .env.*
 !.env.example
 .streamlit/secrets.toml
+
+# TALOS runtime data
+*.sqlite
+*.sqlite3
+*.sqlite3-*
+*.db
+*.db-*
+reports/
+*.zip
+*.log
+
+# Credentials
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+
+# Python runtime
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.coverage

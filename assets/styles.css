@@ -1,554 +1,238 @@
-/* ==========================================================
-   TALOS / AOTIS CYBER UI THEME
-========================================================== */
-
-/* ==========================================================
-   GLOBAL APP BASE
-========================================================== */
-
+/* TALOS SANCTUM — shared design tokens and native controls.
+   Warm obsidian, patinated bronze, parchment and amber.
+   Native Streamlit semantics and focus are retained. */
+:root {
+  --talos-ink: #100f0d;
+  --talos-panel: #1b1813;
+  --talos-raised: #262018;
+  --talos-border: #655137;
+  --talos-line: rgba(183,145,91,.34);
+  --talos-gold: #c9a66b;
+  --talos-gold-light: #efd3a0;
+  --talos-text: #eee6d8;
+  --talos-muted: #beb1a0;
+  --talos-font: 'Segoe UI', 'Inter', system-ui, sans-serif;
+  --talos-serif: Georgia, 'Times New Roman', serif;
+}
 .stApp {
-    color:#e5e7eb;
-    font-family:"Inter", sans-serif;
+  font-family: var(--talos-font);
+  color: var(--talos-text);
+  background-color: var(--talos-ink);
+  background-image: linear-gradient(90deg,rgba(11,10,8,.94) 0%,rgba(14,12,10,.93) 48%,rgba(14,12,10,.84) 100%),var(--talos-wallpaper,none);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
 }
-
-/* ==========================================================
-   TEXT
-========================================================== */
-
-
-h1,h2,h3 {
-
-    color:white !important;
-    font-weight:800;
-
+.stApp [data-testid="stAppViewContainer"],.stApp [data-testid="stMain"] {background: transparent;}
+/* Hide the Streamlit chrome, but keep sidebar reopening accessible. */
+header[data-testid="stHeader"] {background:transparent!important;border:0!important;pointer-events:none;}
+[data-testid="stDecoration"],#MainMenu {display:none!important;}
+/* Streamlit 1.68 places the sidebar reopen button inside the toolbar. */
+header[data-testid="stHeader"] [data-testid="stToolbar"] {background:transparent!important;visibility:hidden;}
+header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"],
+header[data-testid="stHeader"] [data-testid="stExpandSidebarButton"] *,
+header[data-testid="stHeader"] [data-testid="stSidebarCollapsedControl"],
+header[data-testid="stHeader"] [data-testid="collapsedControl"] {visibility:visible!important;pointer-events:auto!important;}
+.stApp [data-testid="stMainBlockContainer"] {max-width:1600px;padding:3.5rem clamp(1.1rem,3vw,3rem) 3rem;}
+.stApp h1,.stApp h2,.stApp h3 {color:var(--talos-text);letter-spacing:-.025em;font-weight:650;overflow-wrap:anywhere;}
+.stApp [data-testid="stMarkdownContainer"] p {line-height:1.6;}
+.stApp [data-testid="stCaptionContainer"],.stApp [data-testid="stCaptionContainer"] p {color:var(--talos-muted)!important;opacity:1!important;}
+.stApp a {color:#efd3a0;text-underline-offset:3px;}
+.stApp a:hover {color:#fff0cc;}
+.stApp [data-testid="stSidebar"] {
+  background:linear-gradient(165deg,#201a13,#110f0d 62%);
+  border-right:1px solid var(--talos-line);
 }
-
-
-p,
-label,
-span {
-
-    color:#e5e7eb !important;
-
+.stApp [data-testid="stSidebarContent"] {padding-top:.4rem;}
+.stApp [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.48rem;}
+.stApp [data-testid="stSidebar"] [data-testid="stCaptionContainer"] {font-size:.77rem;}
+.stApp [data-testid="stVerticalBlockBorderWrapper"],.stApp [data-testid="stForm"],.stApp [data-testid="stExpander"] {
+  background:rgba(23,20,16,.92);
+  border:1px solid var(--talos-line);
+  border-radius:9px;
 }
-
-
-
-/* ==========================================================
-   SIDEBAR
-========================================================== */
-
-
-section[data-testid="stSidebar"] {
-
-    background:
-        linear-gradient(
-            rgba(10,15,30,0.92),
-            rgba(5,10,20,0.92)
-        );
-
-    backdrop-filter:blur(15px);
-
+.stApp [data-testid="stVerticalBlockBorderWrapper"],.stApp [data-testid="stVerticalBlock"][class*="st-key-panel_"] {
+  background:rgba(24,21,17,.96);border:1px solid var(--talos-line);border-radius:8px;
 }
-
-
-
-section[data-testid="stSidebar"] * {
-
-    color:white !important;
-
+.stApp [data-testid="stExpander"] details {border:0;}
+.stApp [data-testid="stExpander"] summary {min-height:2.7rem;}
+.stApp [data-testid="stMetric"] {
+  background:rgba(25,21,16,.95);
+  border:1px solid var(--talos-line);
+  border-radius:8px;
+  padding:1rem;
 }
-
-
-
-/* ==========================================================
-   METRIC CARDS
-========================================================== */
-
-
-[data-testid="metric-container"] {
-
-    background:
-        rgba(17,24,39,0.78);
-
-    border:
-        1px solid rgba(255,255,255,0.12);
-
-    border-radius:18px;
-
-    padding:20px;
-
-    backdrop-filter:blur(12px);
-
+.stApp [data-testid="stMetricValue"] {color:var(--talos-gold-light);}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button {
+  min-height:2.65rem;
+  padding:.54rem .85rem;
+  border:1px solid #675337;
+  border-radius:7px;
+  background:#272118;
+  color:var(--talos-text);
+  font:600 .91rem/1.35 var(--talos-font);
+  white-space:normal;
+  overflow-wrap:anywhere;
+  box-shadow:none;
+  transition:background .15s,border-color .15s;
 }
-
-
-
-/* ==========================================================
-   FIRE BUTTON SYSTEM
-========================================================== */
-
-
-.stButton > button {
-
-
-    background:
-
-        linear-gradient(
-            135deg,
-            #ff0000,
-            #ff6600,
-            #ffcc00
-        ) !important;
-
-
-    color:white !important;
-
-    border:none !important;
-
-    border-radius:14px;
-
-    padding:
-        0.7rem 1.8rem;
-
-    font-weight:800;
-
-
-    box-shadow:
-
-        0 5px 20px rgba(255,80,0,0.45);
-
-
-    transition:0.25s ease;
-
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button:hover {background:#393024;border-color:#d0af77;color:#fff1d8;}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button:is([kind="primary"],[data-testid="stBaseButton-primary"],[data-testid="stBaseButton-primaryFormSubmit"]) {
+  background:linear-gradient(115deg,#d6b985,#b18b52);border-color:#e8c991;color:#18120b;
+  font-weight:700;
 }
-
-
-
-.stButton > button:hover {
-
-
-    transform:
-        translateY(-3px);
-
-
-    box-shadow:
-
-        0 10px 30px rgba(255,140,0,0.65);
-
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button:is([kind="primary"],[data-testid="stBaseButton-primary"],[data-testid="stBaseButton-primaryFormSubmit"]) p {color:inherit;}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button:disabled {opacity:.5;cursor:not-allowed;}
+.stApp :is(button,input,textarea,summary,a,[role="radio"]):focus-visible {outline:2px solid #e9c689;outline-offset:3px;}
+.stApp [data-testid="stSidebar"] div[class*="st-key-nav_"] button {
+  width:100%;
+  justify-content:flex-start;
+  text-align:left;
+  min-height:2.65rem;
+  padding:.6rem .75rem;
+  border:1px solid transparent;
+  border-radius:5px;
+  background:transparent;
+  box-shadow:none;
+  font-weight:550;
 }
-
-
-
-/* ==========================================================
-   INPUTS
-========================================================== */
-
-
-.stTextInput input {
-
-    background:
-        rgba(17,24,39,0.85) !important;
-
-
-    color:white !important;
-
-    border-radius:12px;
-
+.stApp [data-testid="stSidebar"] div[class*="st-key-nav_"] button:hover {background:#2a241b;border-color:#5d4b32;}
+.stApp [data-testid="stSidebar"] div[class*="st-key-nav_"] button:is([kind="primary"],[data-testid="stBaseButton-primary"]) {
+  background:linear-gradient(90deg,#3a2d1d,#241f17);
+  color:#f3d4a3;border:1px solid #80633e;
+  box-shadow:inset 3px 0 var(--talos-gold);
+  font-weight:700;
 }
-
-
-.stSelectbox *,
-.stRadio * {
-
-    color:white !important;
-
+.stApp :is([data-baseweb="input"],[data-baseweb="textarea"],[data-baseweb="select"] > div) {
+  background:#1a1713!important;
+  border-color:#665134!important;
+  color:var(--talos-text)!important;
 }
-
-
-
-/* ==========================================================
-   INCIDENT SCENARIO CARD
-========================================================== */
-
-
-.scenario-box {
-
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255,70,0,0.35),
-            rgba(120,0,0,0.85)
-        );
-
-
-    border:
-
-        1px solid rgba(255,80,0,0.8);
-
-
-    border-left:
-
-        8px solid #ff4500;
-
-
-    border-radius:18px;
-
-
-    padding:25px;
-
-
-    color:white !important;
-
-
-    box-shadow:
-
-        0 0 30px rgba(255,80,0,0.35);
-
-
-    backdrop-filter:blur(15px);
-
+.stApp :is(input,textarea) {color:var(--talos-text);}
+.stApp :is(input,textarea)::placeholder {color:#a79886;}
+.stApp [data-baseweb="input"]:focus-within,.stApp [data-baseweb="textarea"]:focus-within,.stApp [data-baseweb="select"] > div:focus-within {border-color:#d2b17b!important;}
+.stApp [data-testid="stRadio"] [role="radiogroup"] {gap:.55rem;}
+.stApp [data-testid="stRadio"] [role="radiogroup"] label {
+  padding:.65rem .8rem;border:1px solid var(--talos-line);border-radius:7px;background:rgba(28,24,19,.96);min-height:2.7rem;white-space:normal;width:100%;
 }
-
-
-
-.scenario-box * {
-
-    color:white !important;
-
+.stApp [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
+  background:#3a2e20;border-color:#bc9a65;box-shadow:inset 2px 0 #c9a66b;
 }
-
-
-/* ==========================================================
-   QUIZ OPTIONS - SOC DECISION CARDS
-========================================================== */
-
-.stRadio > div {
-    gap: 14px;
+.stApp [data-testid="stRadio"] [role="radiogroup"] label:hover {border-color:#c9a66b;}
+.stApp [data-testid="stJson"],.stApp [data-testid="stCodeBlock"],.stApp [data-testid="stDataFrame"] {
+  background:rgba(22,19,15,.97);border:1px solid var(--talos-line);border-radius:6px;overflow:hidden;
 }
-
-/* Individual option card */
-.stRadio [role="radiogroup"] > label {
-
-    display: block;
-    width: 100%;
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(18,26,42,0.88),
-            rgba(28,38,58,0.82)
-        );
-
-    border:
-        1px solid rgba(255,255,255,0.06);
-
-    border-radius: 18px;
-
-    padding: 15px 18px;
-
-    margin-bottom: 12px;
-
-    cursor: pointer;
-
-    transition: all 0.22s ease;
-
-    box-shadow:
-        0 6px 16px rgba(0,0,0,0.22);
-
+.stApp [data-testid="stFileUploaderDropzone"] {background:#211c16;border:1px dashed #82643c;}
+.stApp [data-testid="stProgress"] {padding:.2rem 0;}
+.stApp [data-testid="stTabs"] [role="tablist"] {gap:1rem;}
+.stApp [data-testid="stTabs"] [role="tab"][aria-selected="true"] {color:#efd3a0;}
+/* Neutral guidance is bronze, while warnings/errors/success keep native semantic colors. */
+.stApp [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) {background:#2c2418!important;border:1px solid #745c39;}
+.stApp [data-testid="stAlertContentInfo"],.stApp [data-testid="stAlertContentInfo"] p {color:#efd9b1!important;}
+.stApp [data-testid="stDeployButton"] {display:none;}
+/* Preserve the semantic status colors supplied by Streamlit itself. */
+.stApp [data-testid="stAlert"] {border-radius:6px;}
+/* Legacy investigation, Codex and tabletop components use the same architecture. */
+:is(.module-eyebrow,.attack-eyebrow,.module-kicker,.attack-kicker,.module-section>span,
+.module-source-card>span,.module-exercise>span,.module-minor-title,.module-prompt>span,
+.attack-search-heading>span,.attack-results-heading>span,.attack-result-id,.attack-open,
+.tabletop-facts>span,.tabletop-story>span,.tabletop-review>span,.tabletop-score>span,.tabletop-mode-card>span) {
+  font:650 .72rem/1.55 ui-monospace,Consolas,monospace;color:var(--talos-gold);letter-spacing:.12em;
 }
-
-/* Hover state */
-.stRadio [role="radiogroup"] > label:hover {
-
-    transform: translateY(-2px);
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(28,38,58,0.92),
-            rgba(42,56,82,0.88)
-        );
-
-    border-color:
-        rgba(255,140,0,0.35);
-
-    box-shadow:
-        0 10px 26px rgba(255,120,0,0.18);
-
+.module-eyebrow,.attack-eyebrow {margin:.1rem 0 .75rem;}
+.module-hero,.attack-hero {
+  display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,.36fr);gap:1.4rem;align-items:center;
+  min-height:180px;padding:clamp(1.15rem,3vw,2rem);border:1px solid var(--talos-line);
+  border-left:3px solid var(--talos-gold);border-radius:9px;background:linear-gradient(115deg,#1c1813,#292117);
 }
-
-/* Text */
-.stRadio [role="radiogroup"] > label span {
-
-    color: #f8fafc !important;
-
-    font-weight: 600;
-
-    line-height: 1.5;
-
+.module-hero h1,.attack-hero h1 {font:600 clamp(1.85rem,4vw,3.3rem)/1.12 var(--talos-serif);margin:.45rem 0 .65rem;color:#f2d5a1;letter-spacing:-.035em;}
+.attack-hero h1 em {font-style:normal;}
+.module-hero p,.attack-hero p {margin:0;max-width:68ch;color:#ded2bf;line-height:1.6;}
+.module-hero-stat,.attack-hero-stat,.tabletop-mode-card {
+  display:flex;flex-direction:column;gap:.35rem;padding:1rem;border:1px solid var(--talos-line);
+  background:#18140f;border-left:2px solid #b18c56;border-radius:6px;
 }
-
-/* Selected option */
-.stRadio [role="radiogroup"] > label:has(input:checked) {
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(255,120,0,0.18),
-            rgba(120,20,0,0.42)
-        );
-
-    border:
-        2px solid rgba(255,170,0,0.72);
-
-    box-shadow:
-        0 0 18px rgba(255,140,0,0.24);
-
+.module-hero-stat>span,.attack-hero-stat>span {color:var(--talos-gold);font:650 .72rem ui-monospace,monospace;letter-spacing:.09em;}
+.module-hero-stat strong,.attack-hero-stat strong {color:var(--talos-gold-light);font-size:clamp(1.4rem,2.6vw,2.25rem);overflow-wrap:anywhere;}
+.module-hero-stat small,.attack-hero-stat small,.tabletop-mode-card small,.module-exercise small,.tabletop-score small {color:var(--talos-muted);line-height:1.45;}
+.module-section,.attack-search-heading,.attack-results-heading {margin:1.2rem 0 .6rem;}
+.module-section h2,.attack-search-heading h2,.attack-results-heading h2 {margin:.25rem 0;font-size:1.45rem;font-weight:650;}
+.module-note,.module-status,.module-prompt,.module-empty,.attack-empty,.tabletop-guide-note {
+  background:rgba(33,26,18,.96);border:1px solid var(--talos-line);border-left:3px solid #b8955e;border-radius:6px;padding:.95rem 1.1rem;color:#e9dbc6;line-height:1.6;
 }
-
-/* ==========================================================
-   DASHBOARD THREAT CARDS
-========================================================== */
-
-.warning-card {
-
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255,170,0,0.45),
-            rgba(120,60,0,0.85)
-        );
-
-
-    border-left:
-
-        8px solid #ffcc00;
-
-
-    border-radius:18px;
-
-
-    padding:22px;
-
-
-    color:white !important;
-
-
-    box-shadow:
-
-        0 0 25px rgba(255,170,0,0.35);
-
+.module-status {display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;align-items:baseline;}
+.module-source-card,.module-exercise,.role-box,.scenario-box,.report-box,.tabletop-facts,.tabletop-story,.tabletop-review,.tabletop-score,.ip-query-panel,.attack-result,.module-guide {
+  background:rgba(22,19,15,.96);border:1px solid var(--talos-line);border-radius:8px;
+  padding:1rem 1.2rem;overflow-wrap:anywhere;color:var(--talos-text);
 }
-
-.danger-card {
-
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255,0,0,0.45),
-            rgba(100,0,0,0.90)
-        );
-
-
-    border-left:
-
-        8px solid #ff3333;
-
-
-    border-radius:18px;
-
-
-    padding:22px;
-
-
-    color:white !important;
-
-
-    box-shadow:
-
-        0 0 25px rgba(255,0,0,0.4);
-
+.module-source-card h3,.module-exercise h3,.ip-query-panel h3 {margin:.5rem 0;color:var(--talos-gold-light);font-size:1.25rem;}
+.module-source-card p,.module-exercise p,.module-exercise li,.tabletop-facts li,.tabletop-story p,.tabletop-review p {line-height:1.65;color:#e3d8c7;}
+.module-source-card b,.module-guide td:first-child {color:#e6c58e;}
+.module-source-meta {border-top:1px solid var(--talos-line);padding-top:.75rem;margin-top:.75rem;color:var(--talos-muted);font-size:.82rem;}
+.module-guide summary,.attack-result summary {cursor:pointer;color:var(--talos-gold-light);font-weight:650;}
+.module-guide summary span {float:right;}
+.module-guide table {border-collapse:collapse;width:100%;margin-top:.6rem;}
+.module-guide td {padding:.55rem;border-bottom:1px solid var(--talos-line);}
+.ip-query-code {font:400 .86rem/1.65 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;background:#11100d;border:1px solid var(--talos-line);padding:.8rem;border-radius:5px;}
+.attack-result {padding:0;}
+.attack-result summary {display:flex;align-items:center;flex-wrap:wrap;gap:.65rem;padding:1rem;}
+.attack-result[open] {border-color:#b18b52;}
+.attack-result summary strong {color:var(--talos-text);font-size:1rem;flex:1;min-width:0;}
+.attack-result-body {padding:0 1rem 1rem;border-top:1px solid var(--talos-line);}
+.attack-result-body p {white-space:pre-line;line-height:1.6;max-height:360px;overflow:auto;}
+.attack-tactics {display:flex;flex-wrap:wrap;gap:.4rem;margin:.75rem 0;}
+.attack-tactics span {font-size:.75rem;border:1px solid var(--talos-line);color:#e8c99a;background:#2d251a;padding:.25rem .45rem;border-radius:4px;}
+.tabletop-score {display:flex;flex-direction:column;border-left:3px solid var(--talos-gold);}
+.tabletop-score strong {color:var(--talos-gold-light);font-size:2.2rem;}
+.tabletop-review strong {display:block;margin:.5rem 0;}
+.role-label {color:var(--talos-gold);}
+.role-value {color:var(--talos-text);}
+.warning-card,.danger-card {padding:1rem;background:#2c2015;border:1px solid #9c703d;border-left:3px solid #dba75f;border-radius:7px;}
+.danger-card {border-color:#925950;border-left-color:#ce8b7e;background:#2b1a17;}
+@media(max-width:760px){
+  .stApp [data-testid="stMainBlockContainer"]{padding:3.4rem 1rem 2rem;}
+  .module-hero,.attack-hero{grid-template-columns:1fr;gap:1rem;}
+  .module-guide td{overflow-wrap:anywhere;}
 }
+@media(prefers-reduced-motion:reduce){.stApp *{transition:none!important;}}
 
-
-
-.warning-card *,
-.danger-card * {
-
-    color:white !important;
-
+/* Tighter shared spacing, also applies to the legacy investigation and Codex tools. */
+.stApp [data-testid="stMainBlockContainer"] {padding-top:2.9rem;}
+.stApp :is(.stButton,.stDownloadButton,.stFormSubmitButton) button {
+  min-height:2.45rem;
+  padding:.4rem .7rem;
+  border-radius:5px;
 }
-
-
-
-/* ==========================================================
-   REPORT CARD
-========================================================== */
-
-
-.report-box {
-
-
-    background:
-
-        linear-gradient(
-            135deg,
-            rgba(255,70,0,0.25),
-            rgba(80,0,0,0.75)
-        );
-
-
-    color:white;
-
-    padding:20px;
-
-    border-radius:16px;
-
-    border-left:
-
-        6px solid orange;
-
+.stApp [data-testid="stSidebar"] [data-testid="stVerticalBlock"] {gap:.32rem;}
+.stApp [data-testid="stSidebar"] div[class*="st-key-nav_"] button {min-height:2.45rem;padding:.45rem .7rem;}
+.stApp [data-testid="stForm"],.stApp [data-testid="stExpander"],.stApp [data-testid="stVerticalBlockBorderWrapper"] {border-radius:5px;}
+.stApp [data-testid="stRadio"] [role="radiogroup"] {
+  gap:0;
+  border:1px solid rgba(183,145,91,.3);
+  border-radius:6px;
+  background:#1c1813;
 }
-
-
-
-
-/* ==========================================================
-   EXPANDERS
-========================================================== */
-
-
-[data-testid="stExpander"] {
-
-
-    background:
-
-        rgba(15,23,42,0.75);
-
-
-    border-radius:15px;
-
-
+.stApp [data-testid="stRadio"] [role="radiogroup"] label {
+  background:transparent;
+  border:0;
+  border-bottom:1px solid rgba(183,145,91,.18);
+  border-radius:0;
+  padding:.6rem .75rem;
 }
-
-
-
-/* ==========================================================
-   STREAMLIT CLEANUP
-========================================================== */
-
-
-header[data-testid="stHeader"] {
-
-    background:transparent;
-
+.stApp [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
+  background:#3a2e20;
+  border-bottom-color:#a0865d;
 }
-
-
-footer {
-
-    visibility:hidden;
-
+.module-hero,.attack-hero {min-height:145px;padding:1rem 1.2rem;border-radius:5px;}
+.module-section,.attack-search-heading,.attack-results-heading {margin:.75rem 0 .35rem;}
+.module-source-card,.module-exercise,.role-box,.scenario-box,.report-box,.tabletop-facts,.tabletop-story,.tabletop-review,.tabletop-score,.ip-query-panel,.module-guide {
+  padding:.8rem 1rem;
+  border-color:rgba(183,145,91,.24);
+  border-radius:5px;
 }
-
-/* ==========================================================
-   HERO PANEL
-========================================================== */
-
-.hero-panel {
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(10,15,30,0.92),
-            rgba(5,10,25,0.90)
-        );
-
-    border: 1px solid rgba(255,255,255,0.10);
-    border-radius: 24px;
-    padding: 30px;
-    margin-bottom: 28px;
-    backdrop-filter: none;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
-    transition: opacity 0.15s ease, background 0.15s ease;
-    will-change: opacity, background;
-}
-
-.hero-panel h1,
-.hero-panel h2,
-.hero-panel h3,
-.hero-panel p {
-
-    margin-top: 0;
-    color: white !important;
-
-}
-
-/* ==========================================================
-   TRAINING ROLE PANEL
-========================================================== */
-
-.role-box {
-
-    background:
-        linear-gradient(
-            135deg,
-            rgba(18,26,42,0.88),
-            rgba(28,38,58,0.82)
-        );
-
-    border:
-        1px solid rgba(255,255,255,0.08);
-
-    border-radius: 18px;
-
-    padding: 18px 20px;
-
-    margin: 10px 0 20px 0;
-
-    box-shadow:
-        0 8px 20px rgba(0,0,0,0.22);
-
-}
-
-
-.role-label {
-
-    font-size: 0.78rem;
-
-    text-transform: uppercase;
-
-    letter-spacing: 1px;
-
-    color: #94a3b8 !important;
-
-    margin-bottom: 6px;
-
-}
-
-
-.role-value {
-
-    font-size: 1.05rem;
-
-    font-weight: 700;
-
-    color: #f8fafc !important;
-
-}
-/* Bronze accents and keyboard focus; retain the original TALOS asset identity. */
-.stButton > button {
-    background: #8c582e !important;
-    box-shadow: none !important;
-}
-.stButton > button:focus-visible { outline: 3px solid #efc28e; outline-offset: 3px; }
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; transform: none !important; }
-}
+.attack-result {border-radius:4px;border-color:rgba(183,145,91,.25);}
+.attack-result summary {padding:.7rem .9rem;}
+.module-hero-stat,.attack-hero-stat,.tabletop-mode-card {border-radius:4px;padding:.75rem;}
+.module-note,.module-status,.module-prompt,.module-empty,.attack-empty,.tabletop-guide-note {padding:.75rem .9rem;border-radius:4px;}
+@media(max-width:700px){.stApp [data-testid="stMainBlockContainer"]{padding-top:3.3rem;}}

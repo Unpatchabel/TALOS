@@ -1,46 +1,134 @@
-# Verification record
+# TALOS V23.1 — Verification Record
 
-Executed during recovery on **21 November 2026**, Linux x86_64, Python 3.12.
-Exact installed versions are in [test-environment.txt](evidence/test-environment.txt).
-Results describe this snapshot; they are not an ongoing security guarantee.
+**Release:** TALOS V23.1.0
+**Verification date:** 22 December 2026
+**Platform:** Windows
+**Framework:** Streamlit 1.68.0
+**Local AI model:** Ollama — llama3.2:3b
 
-| Check | Result | Evidence / scope |
+## 1. Verification summary
+
+The following results describe the TALOS V23.1 release candidate. They do not constitute an ongoing security guarantee or independent certification.
+
+| Check | Status | Evidence and scope |
 |---|---|---|
-| Fresh installation | PASS | Separate clean virtual environment, `requirements-lock.txt`; `pip check` reported no broken requirements |
-| Python compilation | PASS | `compileall` over app, core, scripts and tests |
-| Preserved archive syntax | PASS | All seven `.py.txt` source references parse with Python AST; not executed |
-| Unit + UI tests | PASS: 38 | [pytest output](evidence/pytest.txt); Streamlit 1.67.0 AppTest, pytest 9.2.0 |
-| IOC edge cases | PASS | IPv4/IPv6, IDNA, hash hex validation, URL case/port/userinfo, controls, malformed values and length limits |
-| Pipeline | PASS | Unknown verdict, no automatic mappings, attributed observations, text/JSON round-trip; connection helpers blocked in test |
-| ATT&CK | PASS | 858 total, 697 active; exact ID/keyword search, historical toggle, unique technique IDs and malformed/missing bundle handling |
-| Exercises | PASS | Generation checked for every active technique and each role; unsupported tactic labeled; no validated-difficulty claim |
-| UI interactions | PASS | All five pages, investigation creation and clearing, export controls, stale-result clearing, search persistence, quiz reset/feedback |
-| Dataset checksum | PASS | SHA-256 `fc783039f17fba646f79448f1322996457c658a9474f6d14c3bc924a2cf1c97d`; 25,842 objects |
-| Server startup | PASS | Clean runtime environment; HTTP 200 at health and root endpoints; [startup result](evidence/startup.json), [server log](evidence/startup.log) |
-| Unix launcher syntax | PASS | `bash -n run.sh`; launcher missing-environment behavior checked separately |
-| Bandit 1.9.4 | REVIEWED: 3 low, 0 medium/high | [Raw results](evidence/bandit.json). B311 warns about non-cryptographic random choices for technique/event/industry selection. No secret/security decision depends on unpredictability; accepted, not suppressed |
-| Dependency audit | PASS after tool update | [pip-audit 2.10.1 results](evidence/dependency-audit.json): no known advisories returned for final installed environment |
-| Targeted snapshot secret scan | No signatures found | [Scan report](secret-scan.json). Regex for private keys, GitHub tokens, AWS key IDs and literal secret assignments; not a full entropy scanner |
-| Markdown targets | PASS | Local file destinations exist, including images; external URLs and rendered layout are not covered by this check |
-| Image inspection | REVIEWED | Banner/logo visually inspected; no credentials or personal identifiers visible. Artwork ownership remains unverified |
-| External enrichment | NOT RUN / NOT IMPLEMENTED | No provider adapters, credentials or live IOC queries |
-| AI evaluation | NOT RUN / NOT IMPLEMENTED | No model, model performance measurements or accuracy claims |
-| Original Git history | NOT RUN | No history in archive; instructions in RELEASE.md |
-| M1/macOS and Windows | NOT RUN | Install instructions provided; native platform checks still required |
-| Browser/accessibility and memory profiling | NOT RUN | AppTest checks behavior, not rendered browser appearance, screen-reader access or hardware performance |
+| Unit test execution | PASS: 105 | Windows; all tests passed with exit code 0 |
+| UI smoke tests | PASS | 29 automated interaction checks |
+| Intelligence pipeline | PASS | Automated processing and evidence-handling checks |
+| IOC investigation | PASS | Indicator routing and partial-evidence handling |
+| URL investigation | PASS | Domain-host extraction and investigation routing |
+| Hash investigation | PASS | Handling of indicators without stored intelligence matches |
+| Citadel | PASS | Globe rendering and local sample incident display |
+| Oracle-to-Forge workflow | PASS | Intelligence record transfer and analysis |
+| Codex | PASS | ATT&CK exploration and technique descriptions |
+| Arena | PASS | Scenario interaction, decisions, feedback and restart |
+| AI failure recovery | PASS | Rules-based briefing and training fallback |
+| PDF generation | PASS | Completed exercise report generation |
+| Archive | PASS | Report storage, retrieval and export |
+| Research Lab | PASS | Separate evaluation controls and study downloads |
+| Sensitive filename inspection | PASS | No staged runtime databases, archives or credential files detected by the filename check |
+| Targeted credential scan | REVIEW REQUIRED | Pattern matches isolated to the MITRE ATT&CK dataset; manual confirmation required |
+| Git history preservation | PASS | Latest source transferred into a clone of the existing repository |
 
-## Dependency audit detail
+## 2. Automated testing
 
-The first environment-wide audit reported 12 advisory records against the virtual
-environment's preinstalled `pip` 25.0.1 (some records repeat the same advisory).
-This was tooling, not an imported application dependency. Upgrading to pip 26.3
-and rerunning the audit returned no known vulnerabilities. Installation instructions
-include upgrading pip. The runtime lock does not pin the package installer itself.
+Unit tests:
 
-## What the tests do not establish
+```bash
+python -m unittest discover -s tests -v
+```
 
-These tests do not measure threat detection accuracy, reputation quality, analyst
-skill, learning outcomes or real incident response effectiveness. The sample report
-uses reserved `.invalid` data. HTTP startup checks do not execute a browser session;
-AppTest separately exercises page execution and widget behavior. Export control
-presence and pure serialization are tested; a native browser download was not run.
+UI smoke tests:
+
+```bash
+python -m scripts.smoke_ui
+```
+
+The UI smoke tests use synthetic intelligence records, simulated local AI responses and temporary databases.
+
+They verify application behaviour under controlled conditions rather than live intelligence accuracy or external service availability.
+
+## 3. Local AI verification
+
+TALOS integrates a locally hosted language model through Ollama.
+
+The recommended model is `llama3.2:3b`.
+
+Live model connectivity and analysis can be tested using:
+
+```bash
+python -m scripts.smoke_local_ai "Mitel MiCollab"
+```
+
+Rules-based processing remains available when the model is unavailable or its output cannot be accepted.
+
+Live AI performance must be evaluated separately from automated UI testing.
+
+## 4. Security verification
+
+The release preparation process excludes:
+
+- Local intelligence databases.
+- Generated reports.
+- Environment files containing credentials.
+- Private keys.
+- Python runtime caches.
+- Distribution ZIP archives.
+
+A preliminary credential-pattern scan was performed against the staged repository.
+
+This check does not replace comprehensive secret detection, static application security testing, dependency vulnerability assessment or penetration testing.
+
+Recommended security verification commands:
+
+```bash
+python -m pip install -r requirements-dev.txt
+python -m pip check
+python -m bandit -r app.py core scripts ui
+python -m pip_audit -r requirements.txt
+```
+
+Security audit results from earlier releases must not be interpreted as verification of the current release.
+
+## 5. Research evaluation
+
+TALOS provides evaluation functionality for comparing rules-based, AI-only and hybrid intelligence analysis.
+
+Preliminary experimental results are not equivalent to independently validated threat detection accuracy.
+
+Final research evaluation requires appropriate reference labels, representative test data, documented evaluation methodology and practitioner feedback.
+
+## 6. Outstanding verification
+
+| Check | Status |
+|---|---|
+| Clean-environment installation | Pending |
+| Current dependency vulnerability audit | Pending |
+| Comprehensive static security analysis | Pending |
+| Comprehensive secret scanning | Pending |
+| Live AI regression testing of this release | Pending |
+| Live intelligence provider regression testing | Pending |
+| macOS and Linux compatibility | Requires current-release validation |
+| Browser accessibility | Pending |
+| Hardware and memory profiling | Pending |
+| Independent research evaluation | Pending |
+| Production deployment security | Not established |
+
+## 7. Known technical limitations
+
+- Streamlit reports deprecation warnings for legacy HTML components and container-width parameters.
+- External intelligence availability depends on provider availability and reporting delays.
+- Geographic incident visualisation represents publicly reported incidents, not real-time attack telemetry.
+- AI-generated analysis requires evidence validation and human oversight.
+- A fully reproducible dependency lock is not currently provided.
+- TALOS is designed for local research, education and analyst training rather than production security operations.
+
+## 8. Historical verification
+
+Earlier development and recovery records may be retained for academic traceability. Their results apply only to the corresponding application versions.
+
+## 9. Verification conclusion
+
+The TALOS V23.1 release candidate has demonstrated automated functionality across its principal intelligence, investigation, training and reporting workflows.
+
+Further security assessment, live-service validation and independent research evaluation are required before stronger claims about reliability, accuracy or production readiness can be made.

@@ -1,140 +1,88 @@
-# AOTIS — AI-Driven OSINT Threat Intelligence System
+**V23 Final — 321 release** — Start with the [final release instructions and verification](docs/FINAL-RELEASE.md). The [architecture and research protocol](docs/COMPLETE.md) describes the preceding release. Earlier notes below are historical.
 
-**An offline threat intelligence prototype with IOC investigation notes,
-MITRE ATT&CK exploration and synthetic analyst exercises.**
+# TALOS V23 — Sanctum Edition
 
-AOTIS is my final-year BSc Cyber Security project. The TALOS interface provides
-one workspace for checking an indicator, understanding what the available data
-actually says, and deciding what evidence to collect next.
+**AI-Driven OSINT Threat Intelligence and Scenario Generation System** — BSc Cybersecurity research prototype. TALOS is its bronze-and-obsidian Streamlit analyst interface.
 
-The project name describes the research direction. **This version does not run an
-AI model, collect live OSINT or determine whether an indicator is malicious.** It
-implements the local foundations needed before those claims would be defensible.
+TALOS converts public intelligence into source-linked defensive training material. The project does **not** execute attacks, monitor local telemetry automatically, verify compromise, or claim validated threat attribution. Public intelligence is not a verdict on an organization's risk.
 
-![TALOS artwork](assets/banner.png)
+## Upgrade an existing V23 installation
 
-## What works
+This is a complete application bundle, including the V23.1 workbench. Stop Streamlit, back up your V23 folder, and extract the ZIP directly into that folder with overwrite enabled. The ZIP contains **no user SQLite databases, credentials, generated reports or model files**. Your previously collected records and saved reports remain in the existing installation.
 
-- Classify and normalize IPv4/IPv6 addresses, domains, HTTP(S) URLs and
-  MD5/SHA-1/SHA-256 digests. URL path and query case are preserved.
-- Produce source-labeled observations from syntax and local address properties.
-  Reputation remains unknown; there are no invented risk scores.
-- Export the latest investigation as JSON or plain text, with limitations and
-  suggested evidence collection steps.
-- Search the bundled Enterprise ATT&CK dataset by ID or keyword, filter by tactic,
-  and optionally include revoked/deprecated entries.
-- Generate synthetic tactic-level tabletop exercises using active techniques as
-  study references. Exercise counts reflect the current session.
+The new wallpaper is served locally from `static/sanctum.png` via the bundled `.streamlit/config.toml`. Run from the application directory. The original banner and logo are retained as legacy artwork. The application remains a local, single-user research prototype.
 
-See the [before/after functionality matrix](docs/FUNCTIONALITY.md) for the exact
-boundary between implemented and planned work.
+## Windows quick start
 
-## Why this project
+Open PowerShell in the project folder containing `app.py` and `requirements.txt`.
 
-An indicator alone is not a threat verdict. A valid domain, an unfamiliar IP or a
-hash string needs provenance and behavioral context before it can support a
-security decision. AOTIS makes that distinction visible rather than filling gaps
-with reputation numbers or unsupported ATT&CK mappings.
-
-```mermaid
-flowchart TD
-    A["IOC input"] --> B["Validate and normalize"]
-    B --> C["Local syntax and address context"]
-    C --> D["Observations, unknown assessment and next steps"]
-    D --> E["JSON or text investigation notes"]
-    F["Bundled Enterprise ATT&CK"] --> G["Search and tactic filtering"]
-    F --> H["Synthetic tabletop exercises"]
+```powershell
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python -m scripts.smoke_ui
+python -m streamlit run app.py --server.address 127.0.0.1
 ```
 
-The Explorer and tabletop system are separate from the IOC workflow. No behavior
-was supplied with a bare IOC, so the report records no technique mapping.
+After installing dependencies, double-click `START-TALOS.bat` to launch from the correct folder. This is a single-user local prototype; do not expose it to the internet.
 
-## Run locally
+For local AI, install and start Ollama separately. If Llama 3.2 3B is already installed, do not download it again.
 
-Use Python 3.12 from the project directory:
-
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-lock.txt
-python scripts/verify_dataset.py
-./run.sh
+```powershell
+ollama list
+ollama pull llama3.2:3b
 ```
 
-Open `http://127.0.0.1:8501`. Windows commands, configuration, dependency notes and
-a complete walkthrough are in the [installation guide](docs/INSTALL.md).
-No API key, model download or external account is needed.
+The deterministic pipeline has no Ollama dependency. An installed non-cloud model is optional. No paid API is required.
 
-The application uses Python, Streamlit and the standard library. No extra AI
-infrastructure is required. The bundled dataset stays local and loads once per
-process. Mac M1/8 GB is the target development machine; this release was tested
-on Linux/Python 3.12, not on that hardware.
+## Analyst workspace
 
-## Demonstration
+- **The Citadel**: command centre, automatically refreshed worldwide public disclosure globe and stored intelligence metrics.
+- **The Oracle**: search/filter the bounded local threat collection; feed management is collapsed; inspect public records and related CVEs.
+- **The Forge**: analyze the selected record, inspect structured source evidence, optionally run local Ollama, and launch a sourced exercise.
+- **The Arena**: play three staged defensive decisions with feedback, optional ungraded rationale and a final instructor-authored choice rubric. Save a completed mission or an instructor worksheet to the archive. The historical tabletop case library remains accessible.
+- **The Codex**: existing MITRE ATT&CK Explorer.
+- **The Archive**: prior and new saved reports, filters and PDF/JSON exports; report snapshots retain their original classifier version.
+- **Research Lab**: frozen study/annotations/benchmark, quick rules diagnostic, and voluntary practitioner ratings.
+- Existing IP/domain investigation and CISA KEV lab remain available in the sidebar tools section.
 
-Enter `https://EXAMPLE.invalid/Case?Sample=Yes` in IOC Investigation. The normalized
-host becomes `example.invalid`, while `/Case?Sample=Yes` remains intact. Open
-Reports to download the result. This is explicitly **sample input**, not an
-observed malicious domain. A generated [sample JSON](docs/sample-investigation.json)
-shows the report schema and unknown assessment.
+V23 Sanctum incorporates the V23.1 workspace changes and a visual redesign, not a database migration. See [workspace release notes](docs/V23.1-WORKSPACE.md). Do not reuse the Mitel/Vaadin development cases in held-out evaluation. The new corpus freeze excludes their known CVEs.
 
-Search `T1059.001` in the Explorer. Then generate a tabletop exercise and explain
-which additional logs would be needed to establish its study technique. The
-template prompt alone is not evidence that the technique occurred.
+## Source coverage
 
-## Data and attribution
+Seven public endpoints from six organizations: CISA KEV, NIST NVD, UK NCSC, two CERT-EU feeds, GitHub public reviewed advisories and the Canadian Cyber Centre alerts Atom feed. AlienVault OTX is an eighth optional endpoint, requiring an environment-provided key.
 
-The supplied STIX bundle contains 25,842 objects and 858 attack patterns, including
-historical techniques. The default UI excludes revoked and deprecated techniques.
-The exact bytes are recorded in [the dataset manifest](data/dataset-manifest.json)
-and checked by `scripts/verify_dataset.py`.
+- GitHub documentation: https://docs.github.com/en/rest/security-advisories/global-advisories
+- Canadian Cyber Centre: https://www.cyber.gc.ca/en/contact-cyber-centre (advertised RSS feed redirects to its Atom API; V23 uses that exact observed endpoint)
 
-MITRE ATT&CK® data is attributed to The MITRE Corporation. This work is reproduced
-and distributed with the permission of The MITRE Corporation.
-See [MITRE's license](data/MITRE-LICENSE.txt), [terms of use](https://attack.mitre.org/resources/terms-of-use/)
-and [dataset notes](docs/DATASET.md). AOTIS is not endorsed by MITRE.
-The upstream release/commit and original download date were not recorded in the
-archive; this project does not invent them from object modification dates.
+Feeds are bounded recent samples, not complete archives. Timeouts and HTTP failures preserve previously stored records. Foreground periodic monitoring, independent of Streamlit:
 
-## Tests and review evidence
-
-```bash
-python -m pip install -r requirements-dev.txt
-python -m pytest -q
-python -m compileall -q app.py core scripts tests
-python scripts/verify_dataset.py
+```powershell
+python -m scripts.refresh_intelligence --interval-minutes 60
 ```
 
-The tests cover IOC edge cases, offline report behavior, ATT&CK filtering, every
-active technique's exercise generation and Streamlit navigation/state handling.
-See [verification results](docs/VERIFICATION.md), [security findings](docs/SECURITY.md)
-and the [prioritized changelog](docs/CHANGELOG.md). Passing tests do not establish
-intelligence accuracy, educational effectiveness or production readiness.
+Keep the terminal open. Stop with Ctrl+C. There is no background Windows service.
 
-## Limits and next work
+## Architecture
 
-- No live collection, reputation provider, WHOIS/DNS lookup or automated attribution.
-- No trained model or LLM; summaries are deterministic text assembled from observations.
-- No behavioral evidence ingestion or automatic evidence-backed ATT&CK mapping yet.
-- Exercises are generic training prompts, not validated incidents or skill assessments.
-- Only the latest investigation is retained in a browser session; there is no case database.
-- This is a local single-analyst prototype without authentication or public hosting controls.
+`core/intelligence_feed.py` → SQLite normalized records → `core/intelligence_nlp.py` → source evidence references → optional local `core/local_ai.py` → `core/hybrid_intelligence.py` → `core/intelligence_scenarios.py` → persistent reports and PDF/JSON. The ATT&CK candidate index is built from the bundled local STIX snapshot and excludes revoked/deprecated patterns; it is not a full semantic ATT&CK mapper. Related-source retrieval uses shared CVEs; it is not independent corroboration or vector-search RAG.
 
-The [roadmap](docs/ROADMAP.md) prioritizes source records and one consent-based
-provider adapter before AI summarization. The archived scripts are preserved as
-[learning references](archive/learning/README.md), not advertised integrations.
+Rules are intentionally conservative mention detectors. The hybrid gate accepts AI candidates only with independent phrase/metadata support, not mere agreement. It can miss paraphrases, negated/conditional claims or source relationships. The raw LLM is a pretrained model invoked locally for contextual extraction and drafting; no model was fine-tuned.
 
-## Academic and public release notes
+## Files and privacy
 
-Author: **Abel Tony Ben**, BSc Cyber Security (Hons), University of West London.
-This is a capstone prototype, not a production threat intelligence service.
-The recovery adds engineering work; it does not establish that earlier experiments,
-AI evaluation or live provider testing took place. Explain and independently review
-changes before presenting them as assessed work. Follow the university's rules on
-AI assistance and publication of assessed material.
+- `data/intelligence.sqlite3`: public normalized records and fetch history.
+- `data/reports.sqlite3`: saved exercise and AI research output.
+- `data/investigations.sqlite3`, `data/domain_investigations.sqlite3`: existing local cases.
+- `reports/`: CLI benchmark, smoke and evaluation exports.
+- No user database or credential is packaged in the release. Existing DBs are preserved by overlay installation.
+- Public record text and fictional settings are sent to loopback Ollama only; raw model text is untrusted. No remote model API or model tools. Public lookups in existing IP/domain modules may disclose the queried indicator to public providers.
 
-Before making the repository public, inspect the original Git history, check
-academic publication requirements and establish rights to the supplied artwork.
-The archive cannot settle those questions. Use the [release checklist and history
-review instructions](docs/RELEASE.md). No repository was published by this recovery.
+## Existing modules
+
+Dashboard (bronze guardian/globe), IOC Investigation, Domain Investigation, OSINT Scenario Lab, ATT&CK Explorer and Tabletop Simulator are retained. Existing provider assessment grades are not vulnerability or compromise verdicts. IP investigation covers public IP registration and optional reputation; domain investigation covers public DNS/RDAP and provider web configuration assessment. URL/hash investigation is outside the final proposal's core source-to-training path and not implemented as an IOC scanner.
+
+Historical releases: [V21](docs/V21.md), [V22](docs/V22-LOCAL-AI.md), [Windows fix](docs/V22-WINDOWS-FIX.md).
+
+## Research integrity
+
+Proposal targets: ≥5 working distinct organizations, held-out classification F1 ≥0.75, and ≥70% practitioners rating scenarios realistic/highly realistic. **No classification F1, NLP accuracy or practitioner realism result is claimed without independently reviewed data.** The supplied synthetic tests validate software contracts only. Real V23 Ollama execution and final Windows verification must be run on the target machine.

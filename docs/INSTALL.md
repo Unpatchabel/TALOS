@@ -1,81 +1,157 @@
-# Installation and demonstration
+# TALOS V23.1 — Installation and Demonstration
 
-Use Python 3.12. It is the tested interpreter; other versions have not been validated.
-No GPU, model server, API key, Node.js or database is required. Apple M1 with
-8 GB RAM is the intended development target; this recovery was tested on Linux,
-not on macOS or Windows. Streamlit brings its own dataframe/Arrow dependencies,
-so the application is lightweight relative to a local LLM, not dependency-free.
+## 1. System requirements
 
-## macOS / Linux
+- Python 3.12 recommended.
+- Windows, macOS or Linux.
+- 8 GB RAM minimum recommended; 16 GB preferred for local AI.
+- Internet connection for public threat intelligence collection.
+- Ollama for optional local AI analysis.
+- No dedicated GPU required for the recommended lightweight model.
 
-From the extracted project directory:
+TALOS supports rules-based analysis when the local AI service is unavailable.
 
-```bash
-python3.12 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-python -m pip install -r requirements-lock.txt
-python scripts/verify_dataset.py
-./run.sh
+## 2. Windows PowerShell
+
+Clone the repository:
+
+```powershell
+git clone https://github.com/Unpatchabel/AOTIS.git
+cd AOTIS
 ```
 
-The launcher runs from the project directory even when called from elsewhere.
-It reports a missing environment rather than silently installing packages.
-
-## Windows PowerShell
+Create a virtual environment and install dependencies:
 
 ```powershell
 py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-.\.venv\Scripts\python.exe scripts\verify_dataset.py
-.\.venv\Scripts\python.exe -m streamlit run app.py
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 ```
 
-Open `http://127.0.0.1:8501`. Stop the server with Ctrl+C. Do not expose this
-prototype to the internet: it has no authentication, tenant isolation or rate
-limiting. Network binding is configured in `.streamlit/config.toml`.
+Launch TALOS:
 
-## Dependencies and configuration
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run app.py --server.address 127.0.0.1
+```
 
-`requirements.txt` expresses the supported top-level range. `requirements-lock.txt`
-records the exact application dependency versions resolved during recovery on
-Python 3.12/Linux. It is a version pin file, not a hash-verified supply-chain lock.
-Availability of matching Apple Silicon/Windows wheels remains to be checked.
-If platform resolution fails, install `requirements.txt`, run the full tests and
-record the resulting versions before using that environment for assessment.
+## 3. macOS and Linux
 
-`.env.example` documents that no variables are consumed. No external enrichment
-adapter or AI model is configured. Do not add API keys to source control.
-The Streamlit configuration disables usage statistics; submitted IOCs are processed
-locally. Package installation and optional vulnerability auditing contact package
-services, independently of the IOC workflow.
+```bash
+git clone https://github.com/Unpatchabel/AOTIS.git
+cd AOTIS
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+python -m streamlit run app.py --server.address 127.0.0.1
+```
 
-## Demonstration
+Open http://127.0.0.1:8501 in your browser.
 
-1. Open IOC Investigation. Enter `https://EXAMPLE.invalid/Case?Sample=Yes`.
-2. Analyze locally. The host normalizes to lowercase; path and query case remain.
-3. Verify that reputation is unknown and ATT&CK mappings are absent.
-4. Open Reports and download JSON/text notes. Clear the investigation afterwards.
-5. In ATT&CK Explorer, search `T1059.001`, then keyword `powershell`.
-6. Generate a tabletop exercise. Explain why its study reference is not evidence
-   that the technique occurred. Select an answer and review feedback.
+Stop the application using Ctrl+C.
 
-This reserved `.invalid` domain is sample input, not a threat indicator observed
-in an incident. A sample report is in `docs/sample-investigation.json`.
+## 4. Local AI configuration
 
-## Verification
+Install Ollama from https://ollama.com/download.
+
+Download the recommended model:
+
+```bash
+ollama pull llama3.2:3b
+```
+
+Verify that the model is installed:
+
+```bash
+ollama list
+```
+
+Ensure Ollama is running before launching TALOS.
+
+Local AI enhances intelligence analysis and scenario generation. Rules-based functionality remains available if the model cannot be reached.
+
+## 5. Application modules
+
+| Module | Purpose |
+|---|---|
+| Citadel | Threat intelligence overview and global incident visualisation |
+| Oracle | Public intelligence collection and investigation |
+| Forge | Evidence-based threat analysis and intelligence briefings |
+| Codex | MITRE ATT&CK exploration and investigation tools |
+| Arena | Interactive cybersecurity tabletop exercises |
+| Archive | Saved investigations, exercise results and report exports |
+| Research Lab | Research evaluation and benchmarking |
+
+## 6. Recommended demonstration
+
+1. Launch TALOS and open Citadel.
+2. Review geographically documented cyber incidents.
+3. Open Oracle and collect public threat intelligence.
+4. Select an intelligence record and transfer it to Forge.
+5. Review the intelligence briefing and supporting evidence.
+6. Generate a training scenario and enter Arena.
+7. Complete the interactive decisions and review feedback.
+8. Export the final PDF report.
+9. Retrieve the completed report from Archive.
+
+## 7. Testing and verification
+
+Run the automated unit tests:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+Run the UI smoke tests:
+
+```bash
+python -m scripts.smoke_ui
+```
+
+Test local AI connectivity and analysis:
+
+```bash
+python -m scripts.smoke_local_ai "Mitel MiCollab"
+```
+
+Check installed dependencies:
+
+```bash
+python -m pip check
+```
+
+Optional development and security checks:
 
 ```bash
 python -m pip install -r requirements-dev.txt
-python -m pytest -q
-python -m compileall -q app.py core scripts tests
-python scripts/verify_dataset.py
-python -m bandit -r app.py core scripts
-python -m pip_audit -r requirements-lock.txt
+python -m bandit -r app.py core scripts ui
+python -m pip_audit -r requirements.txt
 ```
 
-`pip-audit` needs access to advisory services; it is not part of application startup.
-Tests use Streamlit AppTest rather than a browser screenshot. Native browser layout,
-keyboard/screen-reader accessibility, M1 memory use and Windows launch remain manual
-checks. See [verification evidence](VERIFICATION.md).
+Automated UI smoke tests use synthetic intelligence records, simulated AI responses and temporary databases. They do not establish live model accuracy or external service availability.
+
+## 8. Data and privacy
+
+TALOS stores intelligence records and generated reports locally. Runtime databases and generated reports are excluded from version control.
+
+External intelligence collection and optional enrichment services require network access. Local hosting does not imply completely offline operation.
+
+Never commit API credentials, private investigation records or generated reports containing sensitive information.
+
+## 9. Dependencies
+
+Runtime dependencies are defined in `requirements.txt`. Streamlit is pinned to the tested version, while other dependencies use supported version ranges.
+
+A fully reproducible dependency lock is not currently provided.
+
+## 10. Known limitations
+
+- Public intelligence availability depends on external providers.
+- Incident visualisation reflects publicly reported events rather than real-time attack telemetry.
+- AI-generated analysis requires evidence validation and human oversight.
+- Some indicator investigations provide partial evidence rather than comprehensive enrichment.
+- Streamlit deprecation warnings remain scheduled for future maintenance.
+- Clean-environment installation and cross-platform compatibility require further validation.
+- TALOS is a research and educational prototype, not a production-grade security platform.
+
+Do not expose TALOS directly to the public internet without appropriate authentication, access controls and deployment security.
